@@ -37,7 +37,7 @@ you picked in VS Code.
 ### From .vsix (offline / air-gapped)
 
 ```
-code --install-extension vscode-python-to-agent-0.1.0.vsix
+code --install-extension vscode-python-to-agent-0.2.0.vsix
 ```
 
 ### From source
@@ -47,7 +47,7 @@ npm install -g @vscode/vsce
 cd vscode-python-to-agent
 npm install
 vsce package
-code --install-extension vscode-python-to-agent-0.1.0.vsix
+code --install-extension vscode-python-to-agent-0.2.0.vsix
 ```
 
 ## Commands

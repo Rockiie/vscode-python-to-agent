@@ -48,7 +48,7 @@
 ### 方式一：从 .vsix 文件安装（推荐，离线可用）
 
 ```bash
-code --install-extension vscode-python-to-agent-0.1.0.vsix
+code --install-extension vscode-python-to-agent-0.2.0.vsix
 ```
 
 ### 方式二：从源码构建
@@ -58,7 +58,7 @@ npm install -g @vscode/vsce
 cd vscode-python-to-agent
 npm install
 vsce package
-code --install-extension vscode-python-to-agent-0.1.0.vsix
+code --install-extension vscode-python-to-agent-0.2.0.vsix
 ```
 
 ## 使用方式
