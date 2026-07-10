@@ -418,24 +418,41 @@ ${marker}
 inherit = "all"
 `;
 
-  // If our marker is already present, replace the old section
-  if (existing.includes(marker)) {
-    // Remove our previous section (everything from marker to next [section] or EOF)
-    const markerIdx = existing.indexOf(marker);
-    const before = existing.substring(0, markerIdx).trimEnd();
-    // Find the end of our section (next section header or EOF)
-    const after = existing.substring(markerIdx);
-    const nextSection = after.indexOf("\n[");
-    if (nextSection >= 0) {
-      return before + "\n" + ourSection.trim() + "\n" + after.substring(nextSection).trimStart();
+  // Remove ALL existing managed sections — both properly marked ones and
+  // unmarked duplicates left behind by the old buggy logic.
+  // We do this line-by-line: when we see our marker or [shell_environment_policy],
+  // we enter skip mode until the next non-managed TOML section header (or EOF).
+  const lines = existing.split("\n");
+  const kept = [];
+  let inManagedSection = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+
+    // Start of a managed section (either the marker comment or the section header itself)
+    if (trimmed === marker || trimmed === "[shell_environment_policy]") {
+      inManagedSection = true;
+      continue;
     }
-    return before + "\n" + ourSection.trim() + "\n";
+
+    if (inManagedSection) {
+      // A new TOML section header that is NOT the one we manage ends our skip
+      if (trimmed.startsWith("[") && trimmed !== "[shell_environment_policy]") {
+        inManagedSection = false;
+        kept.push(lines[i]);
+      }
+      // Otherwise skip this line (it belongs to the managed section)
+      continue;
+    }
+
+    // Not in a managed section — keep the line
+    kept.push(lines[i]);
   }
 
-  // Append our section to the existing config
-  const trimmed = existing.trimEnd();
-  if (trimmed) {
-    return trimmed + "\n" + ourSection.trim() + "\n";
+  // Rebuild: user content + our single managed section
+  const cleaned = kept.join("\n").trim();
+  if (cleaned) {
+    return cleaned + "\n" + ourSection.trim() + "\n";
   }
   return ourSection.trim() + "\n";
 }
