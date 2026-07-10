@@ -81,12 +81,25 @@ code --install-extension vscode-python-to-agent-0.1.0.vsix
 2. 看到通知 `🐍 Agent synced to conda env "water"`
 3. 检查项目中的 `.claude/settings.json` 是否包含 `PreToolUse` hook
 4. 检查项目中的 `.codex/hooks.json` 是否包含 `PreToolUse` hook
-5. 在 Claude Code 或 Codex 中运行：
+5. 直接验证生成的配置文件指向正确的 Python 环境：
+   ```bash
+   # bin 路径应指向你选择的环境
+   cat .claude/python-bin-path.txt
+   # 示例输出：/home/user/miniconda3/envs/myenv/bin
+
+   # 确认 Python 可执行文件确实存在
+   cat .claude/python-bin-path.txt | xargs -I {} ls {}/python
+   ```
+6. 在 Claude Code 或 Codex **内部**让 Agent 执行：
    ```bash
    python -c "import sys; print(sys.executable)"
    ```
    输出应该是你选择的环境的 Python 路径，例如：
    `/home/shiyiwen/miniconda3/envs/water/bin/python`
+
+> **注意：** 在终端中直接运行 `python` **不会**反映已同步的环境。扩展通过配置
+> AI Agent 的 hooks 来工作，而非修改你当前 shell 的 `PATH`。Agent 执行 Bash
+> 命令时会经过 hook，自动在命令前插入环境 `bin/` 目录；你的终端环境不受影响。
 
 ## 生成的文件说明
 
