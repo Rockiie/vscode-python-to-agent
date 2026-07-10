@@ -1,0 +1,14 @@
+
+# Managed by VS Code Python to Agent extension
+[shell_environment_policy]
+# Inherit all environment variables from the parent process,
+# so Codex picks up the Python environment selected in VS Code.
+inherit = "all"
+[shell_environment_policy]
+# Inherit all environment variables from the parent process,
+# so Codex picks up the Python environment selected in VS Code.
+inherit = "all"
+[shell_environment_policy]
+# Inherit all environment variables from the parent process,
+# so Codex picks up the Python environment selected in VS Code.
+inherit = "all"

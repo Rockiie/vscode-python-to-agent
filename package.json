@@ -1,0 +1,48 @@
+{
+  "name": "vscode-python-to-agent",
+  "displayName": "VS Code Python to Agent",
+  "description": "Auto-sync VS Code Python environment selection to AI coding agents (Claude Code, Codex, etc.) so they always use the same Python environment you selected in VS Code.",
+  "version": "0.2.0",
+  "publisher": "rockie",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rockie/vscode-python-to-agent"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "python",
+    "claude-code",
+    "codex",
+    "conda",
+    "environment",
+    "sync"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "ms-python.python"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscodePythonToAgent.syncNow",
+        "title": "Sync Python Environment to Agent Now"
+      }
+    ]
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}
